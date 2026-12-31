@@ -182,6 +182,8 @@ public class DataAgentConfiguration implements DisposableBean {
 			keyStrategyHashMap.put(SQL_REGENERATE_REASON, KeyStrategy.REPLACE);
 			// Semantic consistence节点输出
 			keyStrategyHashMap.put(SEMANTIC_CONSISTENCY_NODE_OUTPUT, KeyStrategy.REPLACE);
+			// SQL 安全校验节点输出
+			keyStrategyHashMap.put(SQL_SAFETY_CHECK_NODE_OUTPUT, KeyStrategy.REPLACE);
 			// Planner 节点输出
 			keyStrategyHashMap.put(PLANNER_NODE_OUTPUT, KeyStrategy.REPLACE);
 			// PlanExecutorNode
@@ -229,6 +231,7 @@ public class DataAgentConfiguration implements DisposableBean {
 			.addNode(PYTHON_ANALYZE_NODE, nodeBeanUtil.getNodeBeanAsync(PythonAnalyzeNode.class))
 			.addNode(REPORT_GENERATOR_NODE, nodeBeanUtil.getNodeBeanAsync(ReportGeneratorNode.class))
 			.addNode(SEMANTIC_CONSISTENCY_NODE, nodeBeanUtil.getNodeBeanAsync(SemanticConsistencyNode.class))
+			.addNode(SQL_SAFETY_CHECK_NODE, nodeBeanUtil.getNodeBeanAsync(SqlSafetyCheckNode.class))
 			.addNode(HUMAN_FEEDBACK_NODE, nodeBeanUtil.getNodeBeanAsync(HumanFeedbackNode.class));
 
 		stateGraph.addEdge(START, INTENT_RECOGNITION_NODE)
@@ -282,7 +285,9 @@ public class DataAgentConfiguration implements DisposableBean {
 					Map.of(SQL_GENERATE_NODE, SQL_GENERATE_NODE, END, END, SEMANTIC_CONSISTENCY_NODE,
 							SEMANTIC_CONSISTENCY_NODE))
 			.addConditionalEdges(SEMANTIC_CONSISTENCY_NODE, edge_async(new SemanticConsistenceDispatcher()),
-					Map.of(SQL_GENERATE_NODE, SQL_GENERATE_NODE, SQL_EXECUTE_NODE, SQL_EXECUTE_NODE))
+					Map.of(SQL_GENERATE_NODE, SQL_GENERATE_NODE, SQL_SAFETY_CHECK_NODE, SQL_SAFETY_CHECK_NODE))
+			.addConditionalEdges(SQL_SAFETY_CHECK_NODE, edge_async(new SqlSafetyCheckDispatcher()),
+					Map.of(SQL_EXECUTE_NODE, SQL_EXECUTE_NODE, SQL_GENERATE_NODE, SQL_GENERATE_NODE))
 			.addConditionalEdges(SQL_EXECUTE_NODE, edge_async(new SQLExecutorDispatcher()),
 					Map.of(SQL_GENERATE_NODE, SQL_GENERATE_NODE, PLAN_EXECUTOR_NODE, PLAN_EXECUTOR_NODE));
 

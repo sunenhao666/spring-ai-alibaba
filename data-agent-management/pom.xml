@@ -170,7 +170,16 @@
                 </exclusion>
             </exclusions>
         </dependency>
-      
+
+        <!-- ClickHouse JDBC 驱动 -->
+        <dependency>
+            <groupId>com.clickhouse</groupId>
+            <artifactId>clickhouse-jdbc</artifactId>
+            <version>0.6.5</version>
+            <classifier>all</classifier>
+            <scope>runtime</scope>
+        </dependency>
+
         <!-- Swagger/OpenAPI 3 with WebFlux (no MVC) -->
         <dependency>
             <groupId>org.springdoc</groupId>

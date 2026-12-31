@@ -118,6 +118,10 @@ public final class Constant {
 
 	public static final String SEMANTIC_CONSISTENCY_NODE = "SEMANTIC_CONSISTENCY_NODE";
 
+	public static final String SQL_SAFETY_CHECK_NODE = "SQL_SAFETY_CHECK_NODE";
+
+	public static final String SQL_SAFETY_CHECK_NODE_OUTPUT = "SQL_SAFETY_CHECK_NODE_OUTPUT";
+
 	public static final String HUMAN_FEEDBACK_NODE = "HUMAN_FEEDBACK_NODE";
 
 	// Keys related to Python code execution
