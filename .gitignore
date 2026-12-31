@@ -29,6 +29,9 @@ target/
 ### .env files contain local environment variables ###
 .env
 
+# 运行日志（本地启动产生的日志，不提交）
+*.log
+
 # Maven ignore
 .flattened-pom.xml
 

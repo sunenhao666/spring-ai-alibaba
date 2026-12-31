@@ -76,15 +76,15 @@ public class ClickHouseJdbcDdl extends AbstractJdbcDdl {
 
 	@Override
 	public List<TableInfoBO> showTables(Connection connection, String schema, String tablePattern) {
-		String sql = "SELECT name, comment FROM system.tables WHERE database = '%s'";
-		if (StringUtils.isNotBlank(tablePattern)) {
-			sql += " AND name LIKE '%" + tablePattern + "%'";
-		}
-		sql += " LIMIT 2000";
 		List<TableInfoBO> tableInfoList = Lists.newArrayList();
 		try {
-			String[][] resultArr = SqlExecutor.executeSqlAndReturnArr(connection,
-					String.format(sql, connection.getCatalog()));
+			String sql = "SELECT name, comment FROM system.tables WHERE database = '"
+					+ connection.getCatalog() + "'";
+			if (StringUtils.isNotBlank(tablePattern)) {
+				sql += " AND name LIKE '%" + tablePattern + "%'";
+			}
+			sql += " LIMIT 2000";
+			String[][] resultArr = SqlExecutor.executeSqlAndReturnArr(connection, sql);
 			for (int i = 1; i < resultArr.length; i++) {
 				if (resultArr[i].length == 0) {
 					continue;

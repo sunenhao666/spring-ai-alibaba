@@ -171,12 +171,18 @@
             </exclusions>
         </dependency>
 
-        <!-- ClickHouse JDBC 驱动 -->
+        <!-- ClickHouse JDBC 驱动（不用 all classifier，避免 fat-jar 内嵌依赖在 ServiceLoader 加载时 NoClassDefFoundError） -->
         <dependency>
             <groupId>com.clickhouse</groupId>
             <artifactId>clickhouse-jdbc</artifactId>
             <version>0.6.5</version>
-            <classifier>all</classifier>
+            <scope>runtime</scope>
+        </dependency>
+        <!-- ClickHouse 服务端默认 LZ4 压缩传输，标准版 jdbc 驱动不含 LZ4 库，需显式引入 -->
+        <dependency>
+            <groupId>org.lz4</groupId>
+            <artifactId>lz4-java</artifactId>
+            <version>1.8.0</version>
             <scope>runtime</scope>
         </dependency>
 
@@ -224,6 +230,11 @@
         <dependency>
             <groupId>org.testcontainers</groupId>
             <artifactId>mysql</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.testcontainers</groupId>
+            <artifactId>clickhouse</artifactId>
             <scope>test</scope>
         </dependency>
 
